@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大廳七：寒暑輔複習｜九年級複習專區（學生作答端）</title>
+  <link rel="stylesheet" href="style.css?v=20261207_v3">
+  <script>
+    // 線上直接開啟根網址（無 mode=student 且無 preview=1）自動導向教師端大廳；本機 file:// 雙擊維持開學生端
+    (function routeRootToTeacher() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        var qs = new URLSearchParams(location.search);
+        if (!qs.has('mode') && !qs.has('preview')) {
+          location.replace('dashboard.html');
+        }
+      }
+    })();
+    if (localStorage.getItem('g9_bio_theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 🏛️ 學生端純淨 Header（💎 青碧湖水青專區，無外連分心連結） -->
+  <header class="lobby-header">
+    <div class="header-inner">
+      <div class="header-row-1">
+        <div class="brand-block">
+          <div class="hall-tag">💎 大廳七 ‧ 寒暑輔複習｜九年級複習專區</div>
+          <h1 class="hall-title" id="chapterTitle">CH1 科學方法與生命特性</h1>
+        </div>
+        <div class="nav-controls">
+          <label for="classSelect" style="font-size:0.86rem; font-weight:700;">班級：</label>
+          <select id="classSelect" class="nav-select"></select>
+
+          <label for="seatSelect" style="font-size:0.86rem; font-weight:700;">座號：</label>
+          <select id="seatSelect" class="nav-select"></select>
+
+          <span id="studentTimerPill" class="student-timer-pill" title="課堂倒數計時">⏱️ 05:00</span>
+          <button id="openWrongBookBtn" class="nav-btn wrong-book-btn">📕 錯題標記 (0)</button>
+          <button id="themeToggleBtn" class="nav-btn">🌙 深色模式</button>
+          <a href="dashboard.html" class="nav-btn teacher-only">👩‍🏫 教師戰情室</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 單元選擇列 -->
+    <section class="unit-bar">
+      <div class="bar-top-row">
+        <strong>① 選擇小單元（重點請寫在紙本講義上，平板直接開始作答！）</strong>
+        <span id="syncStatus" style="font-size:0.85rem; color:var(--primary-dark); font-weight:700;">🟢 本機／雲端就緒</span>
+      </div>
+      <div id="unitTabs" class="unit-tabs"></div>
+    </section>
+
+    <!-- 即時圓圈題號 ＋ 先作答→錯題兩步驟破題（直接進入作答，零打字門檻） -->
+    <section id="quizSection" class="card quiz-section">
+      <div id="circleNavWrap" class="circle-nav-wrap"></div>
+
+      <div class="legend-row">
+        <span>⬜ 未開始</span>
+        <span>🟨 進行中</span>
+        <span>🟥 首答錯（訂正中）</span>
+        <span>🟦 訂正過關</span>
+        <span>🟩 一次過關</span>
+        <span>🚩 仍有點不懂</span>
+      </div>
+
+      <div id="questionBody"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    💎 大廳七：寒暑輔複習（九年級複習專區） ‧ 研發設計：零柒老師 Selin
+  </footer>
+
+  <!-- 📕 極簡本堂錯題標記卡 Modal（0 流量、0 token） -->
+  <div id="wrongBookModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color:#dc2626;">📕 本堂錯題紙本標記卡</h3>
+        <button class="modal-close" data-close="wrongBookModal">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+        下課前請對照這張清單，在<strong>紙本暑輔講義</strong>把這些題號打上「★」記號（行有餘力再抄 15 字口訣），完全不耗網路流量！
+      </p>
+      <div id="wrongBookList"></div>
+      <div style="text-align:right; margin-top:14px;">
+        <button class="btn-primary" data-close="wrongBookModal">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 👀 教師遠端專心聽講遮罩（純被動顯示，學生端絕無任何解鎖／關閉按鈕） -->
+  <div id="studentScreenLockOverlay" class="student-lock-overlay" aria-live="assertive">
+    <div class="lock-overlay-card">
+      <div style="font-size:3.2rem; margin-bottom:10px;">👀</div>
+      <h2 style="font-size:1.55rem; color:#facc15; margin-bottom:10px;">老師講解中，請先專心看大螢幕！</h2>
+      <p id="studentLockMessage" style="font-size:1.08rem; color:#f0fdfa; margin-bottom:16px;">
+        請先抬頭看大螢幕，聽老師講解！
+      </p>
+      <div style="font-size:0.86rem; color:#99f6e4; border-top:1px solid #134e4a; padding-top:12px;">
+        🔒 畫面已由老師暫時鎖定；講解結束後會自動恢復，作答進度不會遺失。
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script src="exam_data/ch1_data.js?v=20261207_v3"></script>
+  <script src="app.js?v=20261207_v3"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp('student');
+    });
+  </script>
+</body>
+</html>

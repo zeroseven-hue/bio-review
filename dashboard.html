@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="pin-locked">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大廳七：寒暑輔複習｜教師講解白板與戰情室</title>
+  <link rel="stylesheet" href="style.css?v=20261207_v3">
+  <style id="zeroFlashPinShield">
+    html.pin-locked, html.pin-locked body { background: #041514 !important; overflow: hidden !important; }
+    html.pin-locked body > *:not(#pinLockModal) { display: none !important; visibility: hidden !important; opacity: 0 !important; }
+    html:not(.pin-locked) #pinLockModal { display: none !important; }
+  </style>
+  <script>
+    // 零閃屏驗證與深淺主題預載
+    if (localStorage.getItem('g9_bio_theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    if (sessionStorage.getItem('bio_teacher_auth_passed') === 'true') {
+      document.documentElement.classList.remove('pin-locked');
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 🔐 全系統統一教師安全門禁（與全站同版型規格 ‧ 專屬青碧湖水青區隔 ‧ 零外洩 ****） -->
+  <div id="pinLockModal" class="modal-backdrop open">
+    <div class="pin-modal-card">
+      <div class="pin-icon">🔒</div>
+      <h2>大廳七：寒暑輔複習 安全鎖</h2>
+      <p>本平台為國中生物寒暑輔複習互動系統（九年級複習專區），請輸入教師管理密碼解鎖進入：</p>
+      <input type="password" id="pinInput" class="pin-dark-input" placeholder="請輸入密碼" maxlength="10" autocomplete="off">
+      <div id="pinError" class="pin-error-text"></div>
+      <button id="pinSubmitBtn" class="btn-pin-submit">🔓 解鎖進入系統</button>
+    </div>
+  </div>
+
+  <!-- 🏛️ 全系統統一兩層 Header（💎 大廳七：寒暑輔複習） -->
+  <header class="lobby-header">
+    <div class="header-inner">
+      <!-- 第一層：專區銘牌與右側實用工具欄 -->
+      <div class="header-row-1">
+        <div class="brand-block">
+          <div class="hall-tag">💎 大廳七 ‧ 寒暑輔複習</div>
+          <h1 class="hall-title" id="chapterTitle">九年級複習專區｜CH1 科學方法與生命特性</h1>
+          <p class="hall-subtitle">寒暑假複習互動教學平台 ‧ 講解白板 ‧ 雙層即時戰情室 ‧ 差異化必做控管</p>
+        </div>
+        <div class="nav-controls">
+          <label for="teacherClassSelect" style="font-size:0.86rem; font-weight:700;">班級：</label>
+          <select id="teacherClassSelect" class="nav-select"></select>
+          <button id="openSettingsBtn" class="nav-btn">⚙️ 班級設定</button>
+          <button id="openStudentLinkBtn" class="nav-btn">📱 學生連結</button>
+          <button id="themeToggleBtn" class="nav-btn">🌙 深色模式</button>
+          <a href="index.html?preview=1" target="_blank" class="nav-btn">🧑‍🎓 學生試測</a>
+        </div>
+      </div>
+
+      <!-- 第二層：全大廳統一 1~7 號導覽列 -->
+      <nav class="unified-hall-nav" aria-label="全系統七大廳導覽">
+        <a href="https://zeroseven-hue.github.io/bio-games/" target="_blank" rel="noopener" class="nav-chip hall-chip-1"><span>🎮</span> 大廳一：共用題庫遊戲</a>
+        <a href="https://zeroseven-hue.github.io/bio-standalone-games/" target="_blank" rel="noopener" class="nav-chip hall-chip-2"><span>🧩</span> 大廳二：獨立單元遊戲</a>
+        <a href="https://zeroseven-hue.github.io/bio-tools/" target="_blank" rel="noopener" class="nav-chip hall-chip-3"><span>🛠️</span> 大廳三：課堂教學工具</a>
+        <a href="https://zeroseven-hue.github.io/bio-classroom/" target="_blank" rel="noopener" class="nav-chip hall-chip-4"><span>🏫</span> 大廳四：班級經營神器</a>
+        <a href="https://zeroseven-hue.github.io/bio-dashboard/" target="_blank" rel="noopener" class="nav-chip hall-chip-5"><span>📊</span> 大廳五：課堂評量神器</a>
+        <a href="https://zeroseven-hue.github.io/bio-island/" target="_blank" rel="noopener" class="nav-chip hall-chip-6"><span>🏝️</span> 大廳六：生物探索群島</a>
+        <span class="nav-chip hall-chip-7 active"><span>💎</span> 大廳七：寒暑輔複習</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 年級複習專區列（目前啟用九年級，預留七／八年級擴充位） -->
+    <section class="grade-zone-bar" aria-label="寒暑輔年級專區">
+      <span style="font-weight:800; color:var(--primary-dark); font-size:0.9rem;">📚 複習專區：</span>
+      <button type="button" class="grade-zone-pill active" data-grade-zone="g9">🎓 九年級複習專區</button>
+      <button type="button" class="grade-zone-pill upcoming" data-grade-zone="g8">📘 八年級複習專區（預留）</button>
+      <button type="button" class="grade-zone-pill upcoming" data-grade-zone="g7">📗 七年級複習專區（預留）</button>
+    </section>
+    <!-- 區塊 1：單元切換 ＋ 必做題快選 ＋ 教師控場列 -->
+    <section class="unit-bar">
+      <div class="bar-top-row">
+        <strong>① 選擇投屏講解單元與本堂差異化控管：</strong>
+        <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">📖 重點寫紙本講義 ｜ 📱 平板直接做下方圓圈題目</span>
+      </div>
+
+      <div id="unitTabs" class="unit-tabs"></div>
+
+      <!-- 一鍵點選「基本必做題」與「進階題」 -->
+      <div class="required-picker-bar">
+        <strong class="section-heading" style="font-size:0.9rem;">🎯 必做題快選（點圓圈可自由切換必做／進階）：</strong>
+        <button class="quick-pill" data-req-preset="2">前 2 題</button>
+        <button class="quick-pill" data-req-preset="3">前 3 題</button>
+        <button class="quick-pill" data-req-preset="all">全必做</button>
+        <div id="teacherReqCircles" class="req-circle-list"></div>
+        <span style="font-size:0.8rem; color:var(--text-muted);">（青實心＝🎯基本必做｜灰虛線＝⭐進階挑戰）</span>
+      </div>
+
+      <!-- 🎛️ 教師專屬課堂控場列（僅教師端可操作：遠端鎖屏 ＋ 同步倒數計時器） -->
+      <div class="classroom-ctrl-bar">
+        <div class="ctrl-group">
+          <span style="font-weight:800; color:#facc15;">🎛️ 專心聽講鎖屏（僅教師端）：</span>
+          <input type="text" id="lockMsgInput" class="form-input" value="請先抬頭看大螢幕，聽老師講解！" style="width:240px; padding:6px 10px; font-size:0.85rem; background:#041514; color:white; border-color:#134e4a;" placeholder="鎖屏提示語...">
+          <button id="toggleScreenLockBtn" class="lock-screen-btn">⏸️ 全班專心聽講（鎖屏）</button>
+        </div>
+
+        <div class="ctrl-group">
+          <span style="font-weight:800; color:#5eead4;">⏱️ 課堂計時：</span>
+          <span id="teacherTimerDisplay" class="timer-display">05:00</span>
+          <button class="timer-preset-btn" data-timer-min="3">3分</button>
+          <button class="timer-preset-btn" data-timer-min="5">5分</button>
+          <button class="timer-preset-btn" data-timer-min="8">8分</button>
+          <button class="timer-preset-btn" data-timer-min="10">10分</button>
+          <button id="timerStartPauseBtn" class="btn-success" style="padding:6px 12px; font-size:0.84rem;">▶️ 開始</button>
+          <button id="timerResetBtn" class="timer-preset-btn">🔄 重置</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 區塊 2：教師重點講解區（含透明手寫畫布） -->
+    <section class="focus-wrapper board-canvas-wrap" id="teacherFocusBoard">
+      <div class="pen-toolbar" data-canvas="teacherFocusCanvas">
+        <span style="font-weight:800; margin-right:4px;">🖍️ 重點白板畫筆：</span>
+        <button class="pen-btn pen-toggle-btn">✍️ 開啟畫筆（目前：點擊模式）</button>
+        <div class="color-dot active" data-color="#ef4444" style="background:#ef4444;" title="紅色重點筆"></div>
+        <div class="color-dot" data-color="#0284c7" style="background:#0284c7;" title="藍色筆記筆"></div>
+        <div class="color-dot" data-color="#10b981" style="background:#10b981;" title="綠色補充筆"></div>
+        <div class="color-dot" data-color="rgba(250, 204, 21, 0.45)" style="background:#facc15;" title="黃色螢光筆"></div>
+        <button class="pen-btn eraser-btn">🧽 橡皮擦</button>
+        <button class="pen-btn clear-canvas-btn" style="background:#b91c1c;">🗑️ 清除筆跡</button>
+      </div>
+
+      <div class="focus-header">
+        <div class="focus-title" id="focusTitle">📖 講義重點整理（與紙本講義同版）</div>
+        <div class="handout-ctrl-row">
+          <button id="revealPrevBlankBtn" class="btn-outline" style="padding:6px 11px; font-size:0.85rem;">⬅️ 收回上一格</button>
+          <button id="revealNextBlankBtn" class="btn-primary" style="padding:6px 13px; font-size:0.88rem;">➡️ 顯示下一格 (0/0)</button>
+          <button id="revealAllBlanksBtn" class="btn-success" style="padding:6px 13px; font-size:0.88rem;">👁️ 一鍵全部顯示</button>
+          <button id="hideAllBlanksBtn" class="btn-outline" style="padding:6px 11px; font-size:0.85rem;">🙈 全部隱藏</button>
+        </div>
+      </div>
+
+      <div id="teacherFocusBox" class="handout-focus-box"></div>
+      <div style="margin-top:8px; font-size:0.82rem; color:var(--text-muted); position:relative; z-index:2;">
+        💡 提示：直接點任一黃色底線空格可單獨開關該格紅字答案，或按上方「➡️ 顯示下一格」一步一步揭曉（搭配紙本講義抄寫）。
+      </div>
+      <canvas id="teacherFocusCanvas" class="overlay-canvas"></canvas>
+    </section>
+
+    <!-- 區塊 3：班級雙層即時戰情室 -->
+    <section class="card">
+      <div class="bar-top-row">
+        <div>
+          <h3 class="section-heading">📊 班級雙層即時戰情室 <span id="dashClassBadge" style="font-size:0.9rem; color:var(--primary);"></span></h3>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+            點上方題目卡可直跳大螢幕講解；點下方座號「請假」可即時標記並自動從實到人數扣除。
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="toggleAnonBtn" class="btn-outline" style="padding:6px 12px; font-size:0.86rem;">🙈 匿名投影：關</button>
+          <button id="refreshDashboardBtn" class="btn-primary" style="padding:6px 13px; font-size:0.86rem;">🔄 立即刷新</button>
+        </div>
+      </div>
+
+      <div id="kpiStrip" class="kpi-strip"></div>
+
+      <div style="font-weight:800; color:var(--text-dark); margin-bottom:8px;">
+        📈 各題首次答對率與迷思診斷（低於 <span id="thresholdLabel">65</span>% 自動亮紅建議講解，點卡片直接投影該題）：
+      </div>
+      <div id="accuracyGrid" class="acc-grid"></div>
+
+      <div class="bar-top-row" style="margin-top:8px;">
+        <strong style="color:var(--text-dark);">👥 全班即時作答矩陣（各題圓圈狀態）：</strong>
+        <div style="font-size:0.82rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:10px;">
+          <span>⬜未開始</span>
+          <span>🟨進行中</span>
+          <span>🟥首答錯</span>
+          <span>🔴二錯卡關</span>
+          <span>🟦訂正過關</span>
+          <span>🟩一次過關</span>
+          <span>🚩仍有點不懂</span>
+          <span>🟧請假</span>
+        </div>
+      </div>
+      <div id="seatMatrixGrid" class="matrix-grid"></div>
+    </section>
+
+    <!-- 區塊 4：大螢幕題目講解區（含畫筆白板） -->
+    <section class="card board-canvas-wrap" id="teacherQuizBoard">
+      <div class="pen-toolbar" data-canvas="teacherQuizCanvas">
+        <span style="font-weight:800; margin-right:4px;">🖍️ 題目講解畫筆：</span>
+        <button class="pen-btn pen-toggle-btn">✍️ 開啟畫筆（目前：點擊模式）</button>
+        <div class="color-dot active" data-color="#ef4444" style="background:#ef4444;" title="紅色重點筆"></div>
+        <div class="color-dot" data-color="#0284c7" style="background:#0284c7;" title="藍色筆記筆"></div>
+        <div class="color-dot" data-color="#10b981" style="background:#10b981;" title="綠色補充筆"></div>
+        <div class="color-dot" data-color="rgba(250, 204, 21, 0.45)" style="background:#facc15;" title="黃色螢光筆"></div>
+        <button class="pen-btn eraser-btn">🧽 橡皮擦</button>
+        <button class="pen-btn clear-canvas-btn" style="background:#b91c1c;">🗑️ 清除筆跡</button>
+      </div>
+
+      <div class="bar-top-row" style="margin-bottom:12px;">
+        <h3 class="section-heading">📝 大螢幕題目講解白板</h3>
+        <div id="questionNav" style="display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+
+      <div id="questionBody" style="position:relative; z-index:2;"></div>
+      <canvas id="teacherQuizCanvas" class="overlay-canvas"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    💎 大廳七：寒暑輔複習（九年級複習專區） ‧ 研發設計：零柒老師 Selin
+  </footer>
+
+  <!-- ⚙️ 班級與課堂設定後台 Modal -->
+  <div id="settingsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-heading">⚙️ 班級人數、請假與課堂設定後台</h3>
+        <button class="modal-close" data-close="settingsModal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>➕ 新增班級／暑輔併班名稱（選填）</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newClassNameInput" class="form-input" placeholder="例如：暑輔C班、第八節併班1、905班">
+          <button id="addClassBtn" class="btn-outline" style="white-space:nowrap;">新增並切換</button>
+        </div>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+
+      <div class="form-group">
+        <label>目前設定班級：<span id="settingsClassLabel" style="color:var(--primary);"></span></label>
+      </div>
+
+      <div class="form-group">
+        <label for="cfgMaxSeats">👥 班級人數上限（預設 35，支援併班 1～45 人）</label>
+        <input type="number" id="cfgMaxSeats" class="form-input" min="1" max="45" value="35">
+      </div>
+
+      <div class="form-group">
+        <label for="cfgSkipSeats">🚫 固定空號（逗號分隔，無空號可留白）</label>
+        <input type="text" id="cfgSkipSeats" class="form-input" placeholder="例如：15, 29">
+        <div class="form-hint">系統將不顯示這些空號於座號選單與戰情室。</div>
+      </div>
+
+      <div class="form-group">
+        <label for="cfgLeaveSeats">🟧 今日請假座號（逗號分隔，亦可在戰情室直接點選）</label>
+        <input type="text" id="cfgLeaveSeats" class="form-input" placeholder="例如：3, 12">
+        <div class="form-hint">請假座號將自動從「實到應作答人數」扣除，不影響全班完成率與答對率。</div>
+      </div>
+
+      <div class="form-group">
+        <label for="cfgThreshold">🔥 低答對率建議講解門檻（%）</label>
+        <input type="number" id="cfgThreshold" class="form-input" min="20" max="95" value="65">
+        <div class="form-hint">某題首次答對率低於此百分比時，戰情室自動亮紅警告提醒全班講解。</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:16px;">
+        <button id="clearLocalClassRecordsBtn" class="btn-danger" style="font-size:0.84rem; padding:7px 12px;">🗑️ 清空本班本機模擬紀錄</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-outline" data-close="settingsModal">取消</button>
+          <button id="saveSettingsBtn" class="btn-primary">💾 儲存並同步設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📱 學生專屬連結 Modal -->
+  <div id="studentLinkModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="section-heading">📱 派發給學生的專屬連結</h3>
+        <button class="modal-close" data-close="studentLinkModal">✕</button>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+        此連結已自動帶入 <code>?mode=student</code>（隱藏教師入口）與 <code>&amp;reset=1</code>（平板車換班自動清空舊座號），並鎖定帶入目前班級：
+      </p>
+      <input type="text" id="studentShareUrlInput" class="form-input" readonly style="font-family:monospace; font-size:0.86rem; margin-bottom:12px;">
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn-outline" data-close="studentLinkModal">關閉</button>
+        <button id="copyStudentUrlBtn" class="btn-primary">📋 複製學生連結</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 👤 單生作答明細彈窗 -->
+  <div id="seatDetailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="seatDetailTitle" class="section-heading">座號作答明細</h3>
+        <button class="modal-close" data-close="seatDetailModal">✕</button>
+      </div>
+      <div id="seatDetailBody"></div>
+    </div>
+  </div>
+
+  <div id="toastBar" class="toast-bar"></div>
+
+  <script src="exam_data/ch1_data.js?v=20261207_v3"></script>
+  <script src="app.js?v=20261207_v3"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp('teacher');
+    });
+  </script>
+</body>
+</html>
