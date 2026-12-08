@@ -11,7 +11,7 @@ const LS_CONFIGS_KEY = "g9_bio_configs_v2";
 const LS_RECORDS_KEY = "g9_bio_records_v2";
 const LS_LAST_CLASS_KEY = "g9_bio_last_class_v2";
 const LS_LAST_CHAPTER_KEY = "g9_bio_last_chapter_v2";
-const ASSET_VERSION = "20261208_v5";
+const ASSET_VERSION = "20261208_v6";
 
 let appData = null;
 let currentMode = "student"; // 'student' | 'teacher'
@@ -589,10 +589,7 @@ function buildPassageHtml(q) {
 }
 
 function buildQuestionMediaHtml(q) {
-  let html = "";
-  if (q.image) {
-    html += `<div class="q-image-box"><img src="${escapeHtml(q.image)}" alt="題目附圖"></div>`;
-  }
+  let tableHtml = "";
   if (q.table) {
     const capHtml = q.table.caption
       ? `<div class="table-caption">${escapeHtml(q.table.caption)}</div>`
@@ -604,7 +601,7 @@ function buildQuestionMediaHtml(q) {
     const noteHtml = q.table.note
       ? `<div class="table-note">📌 ${escapeHtml(q.table.note)}</div>`
       : "";
-    html += `
+    tableHtml = `
       <div class="data-table-wrap">
         ${capHtml}
         <table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
@@ -612,7 +609,19 @@ function buildQuestionMediaHtml(q) {
       </div>
     `;
   }
-  return html;
+
+  let imgHtml = "";
+  if (q.image) {
+    const imgCapHtml = q.imageCaption
+      ? `<div class="table-caption">${escapeHtml(q.imageCaption)}</div>`
+      : "";
+    imgHtml = `<div class="q-image-box">${imgCapHtml}<img src="${escapeHtml(q.image)}" alt="題目附圖"></div>`;
+  }
+
+  if (tableHtml && imgHtml) {
+    return `<div class="q-media-dual">${tableHtml}${imgHtml}</div>`;
+  }
+  return imgHtml + tableHtml;
 }
 
 // ==========================================

@@ -1102,6 +1102,35 @@ select.nav-select {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
+/* 同時含有純文字表格與附圖時，大螢幕左右並排（表左圖右，單頁同框完整顯示） */
+.q-media-dual {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.35fr);
+  gap: 16px;
+  align-items: start;
+  margin: 12px 0 16px;
+}
+
+.q-media-dual .data-table-wrap,
+.q-media-dual .q-image-box {
+  margin: 0;
+}
+
+.q-media-dual .q-image-box img {
+  max-height: 280px;
+}
+
+.q-media-dual table.data-table td {
+  text-align: center;
+  padding: 7px 10px;
+}
+
+@media (max-width: 760px) {
+  .q-media-dual {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 題組閱讀引文與表格備註 */
 .q-passage-box {
   background: var(--primary-light);
