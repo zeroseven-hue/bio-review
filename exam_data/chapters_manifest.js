@@ -96,7 +96,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH4",
           shortTitle: "CH4 生物與環境",
           fullTitle: "下冊 CH4 生物與環境",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/down_ch4_data.js",
           json: "exam_data/down_ch4_data.json"
         }
