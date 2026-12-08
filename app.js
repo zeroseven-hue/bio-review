@@ -11,7 +11,7 @@ const LS_CONFIGS_KEY = "g9_bio_configs_v2";
 const LS_RECORDS_KEY = "g9_bio_records_v2";
 const LS_LAST_CLASS_KEY = "g9_bio_last_class_v2";
 const LS_LAST_CHAPTER_KEY = "g9_bio_last_chapter_v2";
-const ASSET_VERSION = "20261208_v8";
+const ASSET_VERSION = "20261208_v10";
 
 let appData = null;
 let currentMode = "student"; // 'student' | 'teacher'

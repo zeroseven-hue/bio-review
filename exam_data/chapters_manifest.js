@@ -78,7 +78,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH2",
           shortTitle: "CH2 遺傳",
           fullTitle: "下冊 CH2 遺傳",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/down_ch2_data.js",
           json: "exam_data/down_ch2_data.json"
         },
