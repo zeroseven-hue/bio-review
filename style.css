@@ -304,6 +304,144 @@ select.nav-select {
   color: var(--primary-dark);
 }
 
+/* ==========================================
+   📂 章節切換架構（上冊 CH1～CH5 ／ 下冊 CH1～CH4 ／ 跨科）
+   ========================================== */
+.chapter-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.chapter-group-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chapter-switcher-label {
+  font-weight: 900;
+  font-size: 0.92rem;
+  color: var(--primary-dark);
+}
+
+.chapter-group-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chapter-group-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-body);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.16s;
+}
+
+.chapter-group-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.chapter-group-btn.active {
+  background: var(--primary-darker);
+  color: #ffffff;
+  border-color: var(--primary-darker);
+  box-shadow: 0 2px 7px rgba(13, 148, 136, 0.28);
+}
+
+[data-theme="dark"] .chapter-group-btn.active {
+  background: #2dd4bf;
+  color: #041514;
+  border-color: #2dd4bf;
+}
+
+.chapter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chapter-pill {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dark);
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.16s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chapter-pill:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.chapter-pill.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 2px 9px rgba(13, 148, 136, 0.32);
+}
+
+[data-theme="dark"] .chapter-pill.active {
+  color: #041514;
+}
+
+.chapter-pill.upcoming {
+  border-style: dashed;
+  opacity: 0.72;
+  color: var(--text-muted);
+}
+
+.chapter-pill.upcoming:hover {
+  opacity: 0.96;
+  color: var(--primary-dark);
+}
+
+.chapter-status-badge {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.chapter-status-badge.ready {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+
+.chapter-pill.active .chapter-status-badge.ready {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .chapter-status-badge.ready {
+  background: rgba(45, 212, 191, 0.2);
+  color: #5eead4;
+}
+
+[data-theme="dark"] .chapter-pill.active .chapter-status-badge.ready {
+  background: rgba(4, 21, 20, 0.22);
+  color: #041514;
+}
+
+.chapter-status-badge.soon {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+}
+
 /* 主容器 */
 .container {
   max-width: 1180px;
@@ -925,15 +1063,69 @@ select.nav-select {
 
 .q-image-box img {
   max-width: 100%;
-  max-height: 320px;
+  max-height: 360px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+/* 題組閱讀引文與表格備註 */
+.q-passage-box {
+  background: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  border-top: 1px solid var(--focus-border);
+  border-right: 1px solid var(--focus-border);
+  border-bottom: 1px solid var(--focus-border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.q-passage-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+}
+
+.q-passage-text {
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--text-dark);
+  white-space: pre-line;
+}
+
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0 16px;
+}
+
+.table-caption {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 5px;
+  text-align: center;
+}
+
+.table-note {
+  margin-top: 6px;
+  padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  border: 1px dashed var(--border);
+  font-size: 0.86rem;
+  color: var(--text-body);
+  line-height: 1.55;
 }
 
 table.data-table {
   width: 100%;
   border-collapse: collapse;
-  margin: 12px 0 16px;
+  margin: 0;
   background: var(--surface);
 }
 

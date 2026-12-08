@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>大廳七：寒暑輔複習｜九年級複習專區（學生作答端）</title>
-  <link rel="stylesheet" href="style.css?v=20261207_v3">
+  <link rel="stylesheet" href="style.css?v=20261208_v4">
   <script>
     // 線上直接開啟根網址（無 mode=student 且無 preview=1）自動導向教師端大廳；本機 file:// 雙擊維持開學生端
     (function routeRootToTeacher() {
@@ -28,7 +28,7 @@
       <div class="header-row-1">
         <div class="brand-block">
           <div class="hall-tag">💎 大廳七 ‧ 寒暑輔複習｜九年級複習專區</div>
-          <h1 class="hall-title" id="chapterTitle">CH1 科學方法與生命特性</h1>
+          <h1 class="hall-title" id="chapterTitle">上冊 CH1 科學方法與生命特性</h1>
         </div>
         <div class="nav-controls">
           <label for="classSelect" style="font-size:0.86rem; font-weight:700;">班級：</label>
@@ -47,9 +47,18 @@
   </header>
 
   <main class="container">
-    <!-- 單元選擇列 -->
+    <!-- 章節與小節選擇列 -->
     <section class="unit-bar">
-      <div class="bar-top-row">
+      <!-- 章節切換器（上冊 CH1～CH5／下冊 CH1～CH4／跨科） -->
+      <div class="chapter-switcher" aria-label="章節切換">
+        <div class="chapter-group-row">
+          <span class="chapter-switcher-label">📂 選擇冊別與章節：</span>
+          <div id="chapterGroupTabs" class="chapter-group-tabs"></div>
+        </div>
+        <div id="chapterPills" class="chapter-pills"></div>
+      </div>
+
+      <div class="bar-top-row" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
         <strong>① 選擇小單元（重點請寫在紙本講義上，平板直接開始作答！）</strong>
         <span id="syncStatus" style="font-size:0.85rem; color:var(--primary-dark); font-weight:700;">🟢 本機／雲端就緒</span>
       </div>
@@ -110,8 +119,9 @@
 
   <div id="toastBar" class="toast-bar"></div>
 
-  <script src="exam_data/ch1_data.js?v=20261207_v3"></script>
-  <script src="app.js?v=20261207_v3"></script>
+  <script src="exam_data/chapters_manifest.js?v=20261208_v4"></script>
+  <script src="exam_data/ch1_data.js?v=20261208_v4"></script>
+  <script src="app.js?v=20261208_v4"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       initApp('student');

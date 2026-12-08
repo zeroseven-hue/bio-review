@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>大廳七：寒暑輔複習｜教師講解白板與戰情室</title>
-  <link rel="stylesheet" href="style.css?v=20261207_v3">
+  <link rel="stylesheet" href="style.css?v=20261208_v4">
   <style id="zeroFlashPinShield">
     html.pin-locked, html.pin-locked body { background: #041514 !important; overflow: hidden !important; }
     html.pin-locked body > *:not(#pinLockModal) { display: none !important; visibility: hidden !important; opacity: 0 !important; }
@@ -41,7 +41,7 @@
       <div class="header-row-1">
         <div class="brand-block">
           <div class="hall-tag">💎 大廳七 ‧ 寒暑輔複習</div>
-          <h1 class="hall-title" id="chapterTitle">九年級複習專區｜CH1 科學方法與生命特性</h1>
+          <h1 class="hall-title" id="chapterTitle">九年級複習專區｜上冊 CH1 科學方法與生命特性</h1>
           <p class="hall-subtitle">寒暑假複習互動教學平台 ‧ 講解白板 ‧ 雙層即時戰情室 ‧ 差異化必做控管</p>
         </div>
         <div class="nav-controls">
@@ -50,7 +50,7 @@
           <button id="openSettingsBtn" class="nav-btn">⚙️ 班級設定</button>
           <button id="openStudentLinkBtn" class="nav-btn">📱 學生連結</button>
           <button id="themeToggleBtn" class="nav-btn">🌙 深色模式</button>
-          <a href="index.html?preview=1" target="_blank" class="nav-btn">🧑‍🎓 學生試測</a>
+          <a id="studentPreviewLink" href="index.html?preview=1" target="_blank" class="nav-btn">🧑‍🎓 學生試測</a>
         </div>
       </div>
 
@@ -75,10 +75,19 @@
       <button type="button" class="grade-zone-pill upcoming" data-grade-zone="g8">📘 八年級複習專區（預留）</button>
       <button type="button" class="grade-zone-pill upcoming" data-grade-zone="g7">📗 七年級複習專區（預留）</button>
     </section>
-    <!-- 區塊 1：單元切換 ＋ 必做題快選 ＋ 教師控場列 -->
+    <!-- 區塊 1：章節切換（上冊 CH1～CH5／下冊 CH1～CH4／跨科）＋ 小節切換 ＋ 必做題快選 ＋ 教師控場列 -->
     <section class="unit-bar">
-      <div class="bar-top-row">
-        <strong>① 選擇投屏講解單元與本堂差異化控管：</strong>
+      <!-- 章節切換器（上冊／下冊／跨科） -->
+      <div class="chapter-switcher" aria-label="章節切換">
+        <div class="chapter-group-row">
+          <span class="chapter-switcher-label">📂 選擇冊別與章節：</span>
+          <div id="chapterGroupTabs" class="chapter-group-tabs"></div>
+        </div>
+        <div id="chapterPills" class="chapter-pills"></div>
+      </div>
+
+      <div class="bar-top-row" style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border);">
+        <strong>① 選擇投屏講解小節與本堂差異化控管：</strong>
         <span style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">📖 重點寫紙本講義 ｜ 📱 平板直接做下方圓圈題目</span>
       </div>
 
@@ -89,6 +98,7 @@
         <strong class="section-heading" style="font-size:0.9rem;">🎯 必做題快選（點圓圈可自由切換必做／進階）：</strong>
         <button class="quick-pill" data-req-preset="2">前 2 題</button>
         <button class="quick-pill" data-req-preset="3">前 3 題</button>
+        <button class="quick-pill" data-req-preset="4">前 4 題</button>
         <button class="quick-pill" data-req-preset="all">全必做</button>
         <div id="teacherReqCircles" class="req-circle-list"></div>
         <span style="font-size:0.8rem; color:var(--text-muted);">（青實心＝🎯基本必做｜灰虛線＝⭐進階挑戰）</span>
@@ -139,7 +149,7 @@
       </div>
 
       <div id="teacherFocusBox" class="handout-focus-box"></div>
-      <div style="margin-top:8px; font-size:0.82rem; color:var(--text-muted); position:relative; z-index:2;">
+      <div id="focusBoxHint" style="margin-top:8px; font-size:0.82rem; color:var(--text-muted); position:relative; z-index:2;">
         💡 提示：直接點任一黃色底線空格可單獨開關該格紅字答案，或按上方「➡️ 顯示下一格」一步一步揭曉（搭配紙本講義抄寫）。
       </div>
       <canvas id="teacherFocusCanvas" class="overlay-canvas"></canvas>
@@ -296,8 +306,9 @@
 
   <div id="toastBar" class="toast-bar"></div>
 
-  <script src="exam_data/ch1_data.js?v=20261207_v3"></script>
-  <script src="app.js?v=20261207_v3"></script>
+  <script src="exam_data/chapters_manifest.js?v=20261208_v4"></script>
+  <script src="exam_data/ch1_data.js?v=20261208_v4"></script>
+  <script src="app.js?v=20261208_v4"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       initApp('teacher');

@@ -10,11 +10,15 @@ const DEFAULT_CLASSES = ["暑輔A班", "暑輔B班", "901班"];
 const LS_CONFIGS_KEY = "g9_bio_configs_v2";
 const LS_RECORDS_KEY = "g9_bio_records_v2";
 const LS_LAST_CLASS_KEY = "g9_bio_last_class_v2";
+const LS_LAST_CHAPTER_KEY = "g9_bio_last_chapter_v2";
+const ASSET_VERSION = "20261208_v4";
 
 let appData = null;
 let currentMode = "student"; // 'student' | 'teacher'
 let currentClassName = "暑輔A班";
 let currentSeat = "01";
+let currentChapterId = "up_ch1";
+let currentChapterGroupId = "up";
 let currentUnitIndex = 0;
 let currentQuestionIndex = 0;
 
@@ -278,7 +282,7 @@ async function initApp(mode) {
     setupTeacherPinGate();
   }
 
-  // 解析網址參數（支援 ?mode=student、?class=xxx、?reset=1）
+  // 解析網址參數（支援 ?mode=student、?class=xxx、?ch=up_ch1、?reset=1）
   const params = new URLSearchParams(window.location.search);
   if (currentMode === "student" && params.get("mode") === "student") {
     document.body.classList.add("student-lock-mode");
@@ -296,27 +300,29 @@ async function initApp(mode) {
     currentClassName = localStorage.getItem(LS_LAST_CLASS_KEY) || Object.keys(allConfigs)[0] || "暑輔A班";
   }
 
-  // 載入題庫：優先讀取 ch1_data.js（免伺服器直接雙擊即可用），備援 fetch JSON
-  if (window.CHAPTER_DATA) {
-    appData = window.CHAPTER_DATA;
+  // 解析目標章節（網址 ?ch= > 本機記憶 > 預設上冊 CH1）
+  const manifest = getChapterManifest();
+  const requestedCh = params.get("ch") || localStorage.getItem(LS_LAST_CHAPTER_KEY) || manifest.defaultChapterId;
+  const resolvedMeta = findChapterMeta(requestedCh);
+  if (resolvedMeta && resolvedMeta.chapter.status === "ready") {
+    currentChapterId = resolvedMeta.chapter.id;
+    currentChapterGroupId = resolvedMeta.group.id;
   } else {
-    try {
-      const res = await fetch("exam_data/ch1_data.json");
-      appData = await res.json();
-    } catch (err) {
-      console.error("讀取題庫失敗：", err);
-      showToast("⚠️ 讀取題庫失敗，請確認 exam_data/ch1_data.js 是否存在");
-      return;
-    }
+    const defMeta = findChapterMeta(manifest.defaultChapterId);
+    currentChapterId = defMeta ? defMeta.chapter.id : "up_ch1";
+    currentChapterGroupId = defMeta ? defMeta.group.id : "up";
   }
 
-  const chapterEl = document.getElementById("chapterTitle");
-  if (chapterEl && appData.chapter) {
-    chapterEl.textContent =
-      currentMode === "teacher"
-        ? `九年級複習專區｜${appData.chapter}`
-        : appData.chapter;
+  // 載入指定章節題庫（優先讀取 JS 註冊表，支援免伺服器 file://，備援 fetch JSON）
+  const loaded = await loadChapterDataById(currentChapterId);
+  if (!loaded) {
+    showToast("⚠️ 讀取題庫失敗，請確認 exam_data/ch1_data.js 是否存在");
+    return;
   }
+  appData = loaded;
+
+  updateChapterHeaderUI();
+  renderChapterSwitcher();
 
   // 年級複習專區預留提示
   document.querySelectorAll("[data-grade-zone]").forEach(btn => {
@@ -381,6 +387,232 @@ async function initApp(mode) {
   // 每秒更新課堂倒數計時器顯示
   uiTickTimer = setInterval(updateTimerUI, 1000);
   updateTimerUI();
+}
+
+// ==========================================
+// 📂 章節切換架構（上冊 CH1～CH5 ／ 下冊 CH1～CH4 ／ 跨科）
+// ==========================================
+function getChapterManifest() {
+  if (window.CHAPTER_MANIFEST && Array.isArray(window.CHAPTER_MANIFEST.groups)) {
+    return window.CHAPTER_MANIFEST;
+  }
+  return {
+    defaultChapterId: "up_ch1",
+    groups: [
+      {
+        id: "up",
+        label: "📗 上冊（CH1～CH5）",
+        shortLabel: "上冊",
+        chapters: [
+          {
+            id: "up_ch1",
+            code: "CH1",
+            shortTitle: "CH1 科學方法與生命特性",
+            fullTitle: "上冊 CH1 科學方法與生命特性",
+            status: "ready",
+            script: "exam_data/ch1_data.js",
+            json: "exam_data/ch1_data.json"
+          }
+        ]
+      }
+    ]
+  };
+}
+
+function findChapterMeta(chId) {
+  const manifest = getChapterManifest();
+  for (const group of manifest.groups) {
+    for (const chapter of group.chapters) {
+      if (chapter.id === chId) {
+        return { group, chapter };
+      }
+    }
+  }
+  return null;
+}
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[data-chapter-src="${src}"]`);
+    if (existing) {
+      resolve(true);
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = `${src}?v=${ASSET_VERSION}`;
+    s.dataset.chapterSrc = src;
+    s.onload = () => resolve(true);
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.body.appendChild(s);
+  });
+}
+
+async function loadChapterDataById(chId) {
+  window.CHAPTER_DATA_REGISTRY = window.CHAPTER_DATA_REGISTRY || {};
+  if (window.CHAPTER_DATA_REGISTRY[chId]) {
+    return window.CHAPTER_DATA_REGISTRY[chId];
+  }
+  if (chId === "up_ch1" && window.CHAPTER_DATA) {
+    window.CHAPTER_DATA_REGISTRY[chId] = window.CHAPTER_DATA;
+    return window.CHAPTER_DATA;
+  }
+  const meta = findChapterMeta(chId);
+  if (!meta || meta.chapter.status !== "ready") return null;
+
+  if (meta.chapter.script) {
+    try {
+      await loadScriptOnce(meta.chapter.script);
+      if (window.CHAPTER_DATA_REGISTRY[chId]) {
+        return window.CHAPTER_DATA_REGISTRY[chId];
+      }
+    } catch (err) {
+      console.warn("動態載入章節 JS 失敗，改以 JSON 備援：", err);
+    }
+  }
+  if (meta.chapter.json) {
+    try {
+      const res = await fetch(`${meta.chapter.json}?v=${ASSET_VERSION}`);
+      if (res.ok) {
+        const data = await res.json();
+        window.CHAPTER_DATA_REGISTRY[chId] = data;
+        return data;
+      }
+    } catch (err) {
+      console.error("讀取章節 JSON 失敗：", err);
+    }
+  }
+  return null;
+}
+
+function updateChapterHeaderUI() {
+  const chapterEl = document.getElementById("chapterTitle");
+  if (chapterEl && appData && appData.chapter) {
+    chapterEl.textContent =
+      currentMode === "teacher"
+        ? `九年級複習專區｜${appData.chapter}`
+        : appData.chapter;
+  }
+  const previewLink = document.getElementById("studentPreviewLink");
+  if (previewLink) {
+    previewLink.href = `index.html?preview=1&ch=${encodeURIComponent(currentChapterId)}&class=${encodeURIComponent(currentClassName)}`;
+  }
+}
+
+function renderChapterSwitcher() {
+  const groupWrap = document.getElementById("chapterGroupTabs");
+  const pillWrap = document.getElementById("chapterPills");
+  if (!groupWrap || !pillWrap) return;
+
+  const manifest = getChapterManifest();
+  const activeGroup =
+    manifest.groups.find(g => g.id === currentChapterGroupId) || manifest.groups[0];
+
+  groupWrap.innerHTML = "";
+  manifest.groups.forEach(group => {
+    const readyCount = group.chapters.filter(c => c.status === "ready").length;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chapter-group-btn ${group.id === activeGroup.id ? "active" : ""}`;
+    btn.textContent = readyCount > 0 ? `${group.label} · ${readyCount}/${group.chapters.length}` : group.label;
+    btn.addEventListener("click", () => {
+      currentChapterGroupId = group.id;
+      renderChapterSwitcher();
+    });
+    groupWrap.appendChild(btn);
+  });
+
+  pillWrap.innerHTML = "";
+  activeGroup.chapters.forEach(ch => {
+    const isReady = ch.status === "ready";
+    const isActive = ch.id === currentChapterId;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `chapter-pill ${isActive ? "active" : ""} ${isReady ? "ready" : "upcoming"}`;
+    btn.innerHTML = `
+      <span>${escapeHtml(ch.shortTitle)}</span>
+      <span class="chapter-status-badge ${isReady ? "ready" : "soon"}">${isReady ? "已上架" : "建置中"}</span>
+    `;
+    btn.addEventListener("click", () => switchChapter(ch.id));
+    pillWrap.appendChild(btn);
+  });
+}
+
+async function switchChapter(chId) {
+  const meta = findChapterMeta(chId);
+  if (!meta) return;
+  if (meta.chapter.status !== "ready") {
+    showToast(`📌 「${meta.chapter.fullTitle}」題庫建置中，即將上架！`);
+    return;
+  }
+  if (chId === currentChapterId && appData) {
+    renderChapterSwitcher();
+    return;
+  }
+
+  const data = await loadChapterDataById(chId);
+  if (!data) {
+    showToast(`⚠️ 載入「${meta.chapter.fullTitle}」失敗，請稍後再試`);
+    return;
+  }
+
+  currentChapterId = chId;
+  currentChapterGroupId = meta.group.id;
+  appData = data;
+  currentUnitIndex = 0;
+  currentQuestionIndex = 0;
+  localStorage.setItem(LS_LAST_CHAPTER_KEY, currentChapterId);
+
+  updateChapterHeaderUI();
+  renderChapterSwitcher();
+  renderUnitTabs();
+
+  if (currentMode === "student") {
+    loadStudentUnit(0);
+    updateWrongBookBadge();
+  } else {
+    loadTeacherUnit(0);
+  }
+  showToast(`📚 已切換至「${meta.chapter.fullTitle}」`);
+}
+
+function buildPassageHtml(q) {
+  if (!q.passage) return "";
+  const titleHtml = q.groupTitle
+    ? `<div class="q-passage-title">📄 ${escapeHtml(q.groupTitle)}</div>`
+    : "";
+  return `
+    <div class="q-passage-box">
+      ${titleHtml}
+      <div class="q-passage-text">${escapeHtml(q.passage)}</div>
+    </div>
+  `;
+}
+
+function buildQuestionMediaHtml(q) {
+  let html = "";
+  if (q.image) {
+    html += `<div class="q-image-box"><img src="${escapeHtml(q.image)}" alt="題目附圖"></div>`;
+  }
+  if (q.table) {
+    const capHtml = q.table.caption
+      ? `<div class="table-caption">${escapeHtml(q.table.caption)}</div>`
+      : "";
+    const ths = q.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
+    const trs = q.table.rows
+      .map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+      .join("");
+    const noteHtml = q.table.note
+      ? `<div class="table-note">📌 ${escapeHtml(q.table.note)}</div>`
+      : "";
+    html += `
+      <div class="data-table-wrap">
+        ${capHtml}
+        <table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+        ${noteHtml}
+      </div>
+    `;
+  }
+  return html;
 }
 
 // ==========================================
@@ -649,17 +881,9 @@ function renderStudentQuestion(unit, qIdx) {
   const isDone = qRec.status === "first_pass" || qRec.status === "corrected";
   const inScaffold = qRec.firstCorrect === false && !isDone;
 
-  let mediaHtml = "";
-  if (q.image) {
-    mediaHtml += `<div class="q-image-box"><img src="${escapeHtml(q.image)}" alt="題目附圖"></div>`;
-  }
-  if (q.table) {
-    const ths = q.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
-    const trs = q.table.rows
-      .map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
-      .join("");
-    mediaHtml += `<table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
-  }
+  const passageHtml = buildPassageHtml(q);
+  const mediaHtml = buildQuestionMediaHtml(q);
+  const qBadgeLabel = q.subLabel ? `${unit.title} ｜ ${q.subLabel}` : `${unit.title} ｜ 第 ${qIdx + 1} 題`;
 
   // 主選項區（若還在首答，直接可點；若首答錯進入兩步驟拆解，由下方步驟 2 接手重選）
   let mainOptionsHtml = "";
@@ -760,7 +984,7 @@ function renderStudentQuestion(unit, qIdx) {
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <span style="background:#1e293b; color:white; padding:4px 12px; border-radius:6px; font-size:0.85rem; font-weight:800;">
-          ${escapeHtml(unit.title)} ｜ 第 ${qIdx + 1} 題
+          ${escapeHtml(qBadgeLabel)}
         </span>
         <span class="group-tag ${isReq ? "req-tag" : "bonus-tag"}">
           ${isReq ? "🎯 基本必做" : "⭐ 進階挑戰"}
@@ -774,6 +998,7 @@ function renderStudentQuestion(unit, qIdx) {
       </div>
     </div>
 
+    ${passageHtml}
     <p class="q-stem">${escapeHtml(q.stem)}</p>
     ${mediaHtml}
     ${mainOptionsHtml}
@@ -911,6 +1136,7 @@ function collectStudentWrongItems() {
         items.push({
           unitTitle: u.title,
           qNum: idx + 1,
+          subLabel: q.subLabel || `第 ${idx + 1} 題`,
           source: q.source || "",
           status: qr.status,
           firstCorrect: qr.firstCorrect,
@@ -945,7 +1171,7 @@ function renderWrongBookModal() {
       it => `
       <div class="wrong-item-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <strong style="color:#991b1b;">★ ${escapeHtml(it.unitTitle)} 第 ${it.qNum} 題（${escapeHtml(it.source)}）</strong>
+          <strong style="color:#991b1b;">★ ${escapeHtml(it.unitTitle)} ${escapeHtml(it.subLabel || `第 ${it.qNum} 題`)}（${escapeHtml(it.source)}）</strong>
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
             ${it.flagged ? '<span style="font-size:0.78rem; font-weight:800; padding:2px 8px; border-radius:999px; background:#fef3c7; color:#92400e;">🚩 自標不懂</span>' : ""}
             <span style="font-size:0.8rem; font-weight:800; padding:2px 8px; border-radius:999px; background:${it.status === "corrected" || it.status === "first_pass" ? "#e0f2fe" : "#fee2e2"}; color:${it.status === "corrected" || it.status === "first_pass" ? "#075985" : "#991b1b"};">
@@ -992,6 +1218,7 @@ function bindTeacherEvents() {
   document.getElementById("teacherClassSelect").addEventListener("change", async e => {
     currentClassName = e.target.value;
     localStorage.setItem(LS_LAST_CLASS_KEY, currentClassName);
+    updateChapterHeaderUI();
     await pullFromGas(currentClassName);
     updateTeacherLockScreenBtn();
     renderTeacherReqCircles();
@@ -1150,7 +1377,7 @@ function bindTeacherEvents() {
   // 📱 學生專屬連結 Modal
   document.getElementById("openStudentLinkBtn").addEventListener("click", () => {
     const base = window.location.href.replace(/dashboard\.html.*$/i, "index.html");
-    const shareUrl = `${base}?mode=student&class=${encodeURIComponent(currentClassName)}&reset=1`;
+    const shareUrl = `${base}?mode=student&class=${encodeURIComponent(currentClassName)}&ch=${encodeURIComponent(currentChapterId)}&reset=1`;
     document.getElementById("studentShareUrlInput").value = shareUrl;
     openModal("studentLinkModal");
   });
@@ -1347,8 +1574,21 @@ function renderTeacherHandoutFocus(unit) {
     });
   });
 
-  if (nextBtn) {
-    nextBtn.textContent = `➡️ 顯示下一格 (${revealedBlankSet.size}/${totalFocusBlanks})`;
+  const ctrlRow = document.querySelector(".handout-ctrl-row");
+  const hintEl = document.getElementById("focusBoxHint");
+  if (totalFocusBlanks === 0) {
+    if (ctrlRow) ctrlRow.style.display = "none";
+    if (hintEl) {
+      hintEl.textContent = "📌 本區為題組整合演練（無重點填空格），可直接搭配下方雙層戰情室與大螢幕題組講解白板使用。";
+    }
+  } else {
+    if (ctrlRow) ctrlRow.style.display = "flex";
+    if (nextBtn) {
+      nextBtn.textContent = `➡️ 顯示下一格 (${revealedBlankSet.size}/${totalFocusBlanks})`;
+    }
+    if (hintEl) {
+      hintEl.textContent = "💡 提示：直接點任一黃色底線空格可單獨開關該格紅字答案，或按上方「➡️ 顯示下一格」一步一步揭曉（搭配紙本講義抄寫）。";
+    }
   }
   setTimeout(resizeAllCanvases, 50);
 }
@@ -1460,7 +1700,7 @@ function renderDashboard() {
         <div class="acc-card ${isLow ? "low-acc" : ""}" data-jump-q="${idx}">
           <div class="acc-card-top">
             <div>
-              <strong>第 ${idx + 1} 題</strong>
+              <strong>${escapeHtml(q.subLabel || `第 ${idx + 1} 題`)}</strong>
               <span class="group-tag ${isReq ? "req-tag" : "bonus-tag"}" style="margin-left:4px;">${isReq ? "必做" : "進階"}</span>
             </div>
             <span class="acc-pct" style="color:${barColor};">${pct === null ? "—" : pct + "%"}</span>
@@ -1600,7 +1840,7 @@ function openSeatDetailModal(seatKey, unit, rec) {
       return `
         <div style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <div>
-            <strong>第 ${idx + 1} 題</strong> <span style="font-size:0.84rem; color:var(--text-muted);">(${escapeHtml(q.source || "")})</span>
+            <strong>${escapeHtml(q.subLabel || `第 ${idx + 1} 題`)}</strong> <span style="font-size:0.84rem; color:var(--text-muted);">(${escapeHtml(q.source || "")})</span>
             <div style="font-size:0.85rem; color:var(--text-body);">${firstInfo} ${stuckInfo}${flagInfo}</div>
           </div>
           <span class="mini-dot focus-pill st-${st}" style="height:auto; padding:4px 10px;">${statusLabel(st)}</span>
@@ -1626,7 +1866,7 @@ function renderTeacherQuestionNav(unit) {
   unit.questions.forEach((q, idx) => {
     const btn = document.createElement("button");
     btn.className = `unit-tab ${idx === currentQuestionIndex ? "active" : ""}`;
-    btn.textContent = `第 ${idx + 1} 題`;
+    btn.textContent = q.subLabel || `第 ${idx + 1} 題`;
     btn.onclick = () => {
       currentQuestionIndex = idx;
       showTeacherClues = false;
@@ -1644,17 +1884,9 @@ function renderTeacherQuestion(unit, qIdx) {
   const body = document.getElementById("questionBody");
   if (!body) return;
 
-  let mediaHtml = "";
-  if (q.image) {
-    mediaHtml += `<div class="q-image-box"><img src="${escapeHtml(q.image)}" alt="題目附圖"></div>`;
-  }
-  if (q.table) {
-    const ths = q.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join("");
-    const trs = q.table.rows
-      .map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
-      .join("");
-    mediaHtml += `<table class="data-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
-  }
+  const passageHtml = buildPassageHtml(q);
+  const mediaHtml = buildQuestionMediaHtml(q);
+  const qBadgeLabel = q.subLabel ? `${unit.title} ｜ ${q.subLabel}` : `${unit.title} ｜ 第 ${qIdx + 1} 題`;
 
   const optionsHtml = q.options
     .map(o => {
@@ -1697,7 +1929,7 @@ function renderTeacherQuestion(unit, qIdx) {
   body.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
       <span style="background:#1e293b; color:white; padding:4px 12px; border-radius:6px; font-size:0.86rem; font-weight:800;">
-        ${escapeHtml(unit.title)} ｜ 第 ${qIdx + 1} 題（${escapeHtml(q.source || "")}）
+        ${escapeHtml(qBadgeLabel)}（${escapeHtml(q.source || "")}）
       </span>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button id="tToggleClueBtn" class="btn-outline" style="padding:6px 12px; font-size:0.86rem;">
@@ -1709,6 +1941,7 @@ function renderTeacherQuestion(unit, qIdx) {
       </div>
     </div>
 
+    ${passageHtml}
     <p class="q-stem" style="font-size:1.18rem;">${escapeHtml(q.stem)}</p>
     ${mediaHtml}
     <div class="option-grid">${optionsHtml}</div>
