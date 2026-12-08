@@ -53,7 +53,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH5",
           shortTitle: "CH5 生物體的恆定",
           fullTitle: "上冊 CH5 生物體的恆定",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/up_ch5_data.js",
           json: "exam_data/up_ch5_data.json"
         }

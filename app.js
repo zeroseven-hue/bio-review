@@ -11,7 +11,7 @@ const LS_CONFIGS_KEY = "g9_bio_configs_v2";
 const LS_RECORDS_KEY = "g9_bio_records_v2";
 const LS_LAST_CLASS_KEY = "g9_bio_last_class_v2";
 const LS_LAST_CHAPTER_KEY = "g9_bio_last_chapter_v2";
-const ASSET_VERSION = "20261208_v6";
+const ASSET_VERSION = "20261208_v8";
 
 let appData = null;
 let currentMode = "student"; // 'student' | 'teacher'
@@ -1570,9 +1570,13 @@ function renderTeacherHandoutFocus(unit) {
     parts.push(`<div class="handout-line">${renderBlanks(line)}</div>`);
   });
 
-  if (unit.focusTable) {
-    const ths = (unit.focusTable.headers || []).map(h => `<th>${renderBlanks(h)}</th>`).join("");
-    const trs = (unit.focusTable.rows || [])
+  const focusTblList = [];
+  if (unit.focusTable) focusTblList.push(unit.focusTable);
+  if (Array.isArray(unit.focusTables)) focusTblList.push(...unit.focusTables);
+
+  focusTblList.forEach(tbl => {
+    const ths = (tbl.headers || []).map(h => `<th>${renderBlanks(h)}</th>`).join("");
+    const trs = (tbl.rows || [])
       .map(r => `<tr>${r.map(c => `<td>${renderBlanks(c)}</td>`).join("")}</tr>`)
       .join("");
     parts.push(`
@@ -1583,7 +1587,7 @@ function renderTeacherHandoutFocus(unit) {
         </table>
       </div>
     `);
-  }
+  });
 
   if (unit.focusImage) {
     parts.push(`<div class="handout-focus-img"><img src="${escapeHtml(unit.focusImage)}" alt="重點整理附圖"></div>`);
@@ -1610,7 +1614,9 @@ function renderTeacherHandoutFocus(unit) {
   if (totalFocusBlanks === 0) {
     if (ctrlRow) ctrlRow.style.display = "none";
     if (hintEl) {
-      hintEl.textContent = "📌 本區為題組整合演練（無重點填空格），可直接搭配下方雙層戰情室與大螢幕題組講解白板使用。";
+      hintEl.textContent = unit.focusImage
+        ? "📌 本區為講義圖示重點整理（無紅字填空格），可直接開啟上方畫筆於圖上標記講解！"
+        : "📌 本區為題組整合演練（無重點填空格），可直接搭配下方雙層戰情室與大螢幕題組講解白板使用。";
     }
   } else {
     if (ctrlRow) ctrlRow.style.display = "flex";
