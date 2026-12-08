@@ -69,7 +69,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH1",
           shortTitle: "CH1 生殖",
           fullTitle: "下冊 CH1 生殖",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/down_ch1_data.js",
           json: "exam_data/down_ch1_data.json"
         },
