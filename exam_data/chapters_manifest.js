@@ -87,7 +87,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH3",
           shortTitle: "CH3 生物命名與分類",
           fullTitle: "下冊 CH3 生物命名與分類",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/down_ch3_data.js",
           json: "exam_data/down_ch3_data.json"
         },
