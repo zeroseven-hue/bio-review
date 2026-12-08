@@ -11,7 +11,7 @@ const LS_CONFIGS_KEY = "g9_bio_configs_v2";
 const LS_RECORDS_KEY = "g9_bio_records_v2";
 const LS_LAST_CLASS_KEY = "g9_bio_last_class_v2";
 const LS_LAST_CHAPTER_KEY = "g9_bio_last_chapter_v2";
-const ASSET_VERSION = "20261208_v4";
+const ASSET_VERSION = "20261208_v5";
 
 let appData = null;
 let currentMode = "student"; // 'student' | 'teacher'
@@ -1541,29 +1541,51 @@ function renderTeacherReqCircles() {
   });
 }
 
-// ---------- 教師講義原貌重點框（一步一步顯示 / 單格點擊 / 一鍵全顯示） ----------
+// ---------- 教師講義原貌重點框（一步一步顯示 / 單格點擊 / 一鍵全顯示，支援巢狀表格與附圖） ----------
 function renderTeacherHandoutFocus(unit) {
   const box = document.getElementById("teacherFocusBox");
   const nextBtn = document.getElementById("revealNextBlankBtn");
   if (!box) return;
 
-  const lines = unit.focusLines || [];
   let blankCounter = 0;
+  const renderBlanks = text =>
+    escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, (_, ans) => {
+      const idx = blankCounter++;
+      const isRev = revealedBlankSet.has(idx);
+      const minW = Math.max(64, ans.length * 26 + 24);
+      return `<button type="button" class="handout-blank ${isRev ? "revealed" : ""}" data-bidx="${idx}" style="min-width:${minW}px;" title="點擊切換顯示／隱藏解答"><span class="handout-blank-idx">${idx + 1}</span>${ans}</button>`;
+    });
 
-  const html = lines
-    .map(line => {
-      const rendered = escapeHtml(line).replace(/\{\{([^}]+)\}\}/g, (_, ans) => {
-        const idx = blankCounter++;
-        const isRev = revealedBlankSet.has(idx);
-        const minW = Math.max(64, ans.length * 26 + 24);
-        return `<button type="button" class="handout-blank ${isRev ? "revealed" : ""}" data-bidx="${idx}" style="min-width:${minW}px;" title="點擊切換顯示／隱藏解答"><span class="handout-blank-idx">${idx + 1}</span>${ans}</button>`;
-      });
-      return `<div class="handout-line">${rendered}</div>`;
-    })
-    .join("");
+  const parts = [];
+  (unit.focusLines || []).forEach(line => {
+    parts.push(`<div class="handout-line">${renderBlanks(line)}</div>`);
+  });
+
+  if (unit.focusTable) {
+    const ths = (unit.focusTable.headers || []).map(h => `<th>${renderBlanks(h)}</th>`).join("");
+    const trs = (unit.focusTable.rows || [])
+      .map(r => `<tr>${r.map(c => `<td>${renderBlanks(c)}</td>`).join("")}</tr>`)
+      .join("");
+    parts.push(`
+      <div class="data-table-wrap" style="margin:10px 0 12px;">
+        <table class="data-table handout-focus-table">
+          <thead><tr>${ths}</tr></thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>
+    `);
+  }
+
+  if (unit.focusImage) {
+    parts.push(`<div class="handout-focus-img"><img src="${escapeHtml(unit.focusImage)}" alt="重點整理附圖"></div>`);
+  }
+
+  (unit.focusLinesAfter || []).forEach(line => {
+    parts.push(`<div class="handout-line">${renderBlanks(line)}</div>`);
+  });
 
   totalFocusBlanks = blankCounter;
-  box.innerHTML = html;
+  box.innerHTML = parts.join("");
 
   box.querySelectorAll(".handout-blank").forEach(btn => {
     btn.addEventListener("click", () => {

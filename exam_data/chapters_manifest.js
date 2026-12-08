@@ -26,7 +26,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH2",
           shortTitle: "CH2 養分",
           fullTitle: "上冊 CH2 養分",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/up_ch2_data.js",
           json: "exam_data/up_ch2_data.json"
         },
