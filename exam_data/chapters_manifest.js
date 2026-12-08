@@ -35,7 +35,7 @@ window.CHAPTER_MANIFEST = {
           code: "CH3",
           shortTitle: "CH3 生物運輸構造",
           fullTitle: "上冊 CH3 生物運輸構造",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/up_ch3_data.js",
           json: "exam_data/up_ch3_data.json"
         },
