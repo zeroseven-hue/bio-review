@@ -108,11 +108,11 @@ window.CHAPTER_MANIFEST = {
       shortLabel: "跨科",
       chapters: [
         {
-          id: "cross_1",
+          id: "跨科",
           code: "跨科",
           shortTitle: "跨科主題 重點整理與歷屆演練",
           fullTitle: "跨科主題 重點整理與歷屆演練",
-          status: "upcoming",
+          status: "ready",
           script: "exam_data/cross_1_data.js",
           json: "exam_data/cross_1_data.json"
         }
