@@ -151,36 +151,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q3",
           "source": "講義練習題",
-          "image": "images/down_ch3/u1_q3.png",
+          "image": "images/down_ch3/u1_q3_table.png",
           "stem": "下表為地質年代簡表，下圖則為某地的沈積岩層縱剖面，其中岩層甲含象化石，岩層乙不含化石，岩層丙含有三葉蟲化石，而丁為一斷層，根據圖表判斷，下列何者為最合理的推論？",
-          "table": {
-            "headers": [
-              "代",
-              "化石"
-            ],
-            "rows": [
-              [
-                "新生代",
-                "象"
-              ],
-              [
-                "中生代",
-                "恐龍"
-              ],
-              [
-                "古生代",
-                "三葉蟲"
-              ],
-              [
-                "原生代",
-                "化石少見"
-              ],
-              [
-                "始生代",
-                "化石少見"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -383,32 +356,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q1",
           "source": "102年基測",
-          "image": "images/down_ch3/u2_q1.png",
+          "image": "images/down_ch3/u2_q1_table.png",
           "stem": "附表是拉丁文及其參考意義的對照表。某一待確認學名的豬與野豬之外觀形態如附圖所示，已知兩者自然交配下所生的子代具有生殖能力，且野豬的學名為Sus scrofa，則此待確認的豬之學名應為下列何者？",
-          "table": {
-            "headers": [
-              "拉丁文",
-              "參考意義"
-            ],
-            "rows": [
-              [
-                "sus",
-                "豬"
-              ],
-              [
-                "porcula",
-                "姬豬（小的豬）"
-              ],
-              [
-                "scrofa",
-                "豬的"
-              ],
-              [
-                "laevis",
-                "無毛的"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -571,38 +521,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q4",
           "source": "105年會考",
-          "image": null,
+          "image": "images/down_ch3/u2_q4_table.png",
           "stem": "附表為小慧列出家燕及家雨燕的分類資料，她推論「家燕和家雨燕在分類上為不同科的生物」，依生物分類階層的概念，小慧最可能是根據表中的哪一項內容作出推論？",
-          "table": {
-            "caption": "表(二)",
-            "headers": [
-              "分類階層／鳥類名稱",
-              "家燕",
-              "家雨燕"
-            ],
-            "rows": [
-              [
-                "綱",
-                "Aves",
-                "Aves"
-              ],
-              [
-                "目",
-                "Passeriformes",
-                "Apodiformes"
-              ],
-              [
-                "屬",
-                "Hirundo",
-                "Apus"
-              ],
-              [
-                "種",
-                "rustica",
-                "nipalensis"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -655,47 +576,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q5",
           "source": "114年會考",
-          "image": null,
+          "image": "images/down_ch3/u2_q5_table.png",
           "stem": "附表為部分鳥類資料，推論表中所有鳥類在分類上的敘述，何者是可能的？",
-          "table": {
-            "headers": [
-              "科名",
-              "俗名",
-              "學名"
-            ],
-            "rows": [
-              [
-                "雁鴨科",
-                "赤膀鴨",
-                "Mareca strepera"
-              ],
-              [
-                "雁鴨科",
-                "羅文鴨",
-                "Mareca falcata"
-              ],
-              [
-                "雁鴨科",
-                "赤頸鴨",
-                "Mareca penelope"
-              ],
-              [
-                "雁鴨科",
-                "鳳頭潛鴨",
-                "Aythya fuligula"
-              ],
-              [
-                "鸕鶿科",
-                "鸕鶿",
-                "Phalacrocorax carbo"
-              ],
-              [
-                "鵜鶘科",
-                "卷羽鵜鶘",
-                "Pelecanus crispus"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -748,42 +631,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q6",
           "source": "100年聯測",
-          "image": null,
+          "image": "images/down_ch3/u2_q6_table.png",
           "stem": "小智參觀臺北市立動物園後，整理出亞洲黑熊、大貓熊的學名和分類階層資料，如表(一)所示；此外，他在書上只查到美洲黑熊、棕熊的學名，如表(二)所示。根據此二表，下列相關推論，何者最合理？",
-          "table": {
-            "headers": [
-              "表別",
-              "名稱",
-              "學名",
-              "分類階層"
-            ],
-            "rows": [
-              [
-                "表(一)",
-                "亞洲黑熊",
-                "Ursus thibetanus",
-                "哺乳綱、食肉目、熊科"
-              ],
-              [
-                "表(一)",
-                "大貓熊",
-                "Ailuropoda melanoleuca",
-                "哺乳綱、食肉目、熊科"
-              ],
-              [
-                "表(二)",
-                "美洲黑熊",
-                "Ursus americanus",
-                ""
-              ],
-              [
-                "表(二)",
-                "棕熊",
-                "Ursus arctos",
-                ""
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -836,37 +686,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q7",
           "source": "112年會考",
-          "image": null,
+          "image": "images/down_ch3/u2_q7_table.png",
           "stem": "附表為生物研究保育中心網頁中四種植物的部分資料，有關此四種植物在分類階層上的敘述，下列何者無法確定？",
-          "table": {
-            "headers": [
-              "編號",
-              "俗名",
-              "學名"
-            ],
-            "rows": [
-              [
-                "Lil-1",
-                "桔梗蘭",
-                "Dianella ensifolia"
-              ],
-              [
-                "Lil-2",
-                "臺灣百合",
-                "Lilium formosanum"
-              ],
-              [
-                "Lil-3",
-                "粗莖麝香百合",
-                "Lilium longiflorum"
-              ],
-              [
-                "Myr-6",
-                "臺灣赤楠",
-                "Syzygium formosanum"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -974,24 +796,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q9",
           "source": "111年會考補考",
-          "image": null,
+          "image": "images/down_ch3/u2_q9_table.png",
           "stem": "小山將甲、乙兩植物的學名整理如附表所示，關於表中兩植物的分類敘述，下列何者正確？",
-          "table": {
-            "headers": [
-              "植物",
-              "學名"
-            ],
-            "rows": [
-              [
-                "甲",
-                "Pinus taiwanensis"
-              ],
-              [
-                "乙",
-                "Isoetes taiwanensis"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -1044,28 +851,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q10",
           "source": "109年會考",
-          "image": null,
+          "image": "images/down_ch3/u2_q10_table.png",
           "stem": "小喬找到有關「小白鷺、中白鷺、大白鷺」的資料，並整理如附表所示。根據此表，成年的小白鷺學名應為下列何者？",
-          "table": {
-            "headers": [
-              "俗名",
-              "學名"
-            ],
-            "rows": [
-              [
-                "小白鷺",
-                "Egretta garzetta"
-              ],
-              [
-                "中白鷺",
-                "Egretta intermedia"
-              ],
-              [
-                "大白鷺",
-                "Ardea alba"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -1324,38 +1112,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q2",
           "source": "114年會考",
-          "image": null,
+          "image": "images/down_ch3/u3_q2_table.png",
           "stem": "甲、乙兩種生物的比較如附表。關於甲、乙所屬的分類，依序為下列何者？",
-          "table": {
-            "caption": "○ 表示有此特徵　－ 表示無此特徵",
-            "headers": [
-              "特徵",
-              "甲",
-              "乙"
-            ],
-            "rows": [
-              [
-                "細胞核",
-                "○",
-                "－"
-              ],
-              [
-                "細胞膜",
-                "○",
-                "○"
-              ],
-              [
-                "葉綠素",
-                "－",
-                "○"
-              ],
-              [
-                "菌絲",
-                "○",
-                "－"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -2977,32 +2736,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q4",
           "source": "94年基測",
-          "image": null,
+          "image": "images/down_ch3/u5_q4_table.png",
           "stem": "童話故事中，鯉魚國的公主喝下巫婆給的魔藥後，由「魚類」變成「人類」。此種生理構造的轉變，由生物學的觀點判斷，下表中何者為合理的描述？",
-          "table": {
-            "headers": [
-              "代號",
-              "描述"
-            ],
-            "rows": [
-              [
-                "甲",
-                "體外受精變為體內受精"
-              ],
-              [
-                "乙",
-                "體表的鱗片變為外骨骼"
-              ],
-              [
-                "丙",
-                "無性生殖變為有性生殖"
-              ],
-              [
-                "丁",
-                "呼吸器官由鰓變為肺"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
@@ -3550,37 +3286,9 @@ window.CHAPTER_DATA_REGISTRY["down_ch3"] = {
         {
           "id": "q14",
           "source": "104年會考",
-          "image": null,
+          "image": "images/down_ch3/u5_q14_table.png",
           "stem": "附表為海中四種動物的代號、名稱及特徵，若要以脊椎骨的有無作為分類依據，則下列哪一分類結果最合理？",
-          "table": {
-            "headers": [
-              "代號",
-              "名稱",
-              "特徵"
-            ],
-            "rows": [
-              [
-                "甲",
-                "海蛇",
-                "具鱗片以肺呼吸"
-              ],
-              [
-                "乙",
-                "海鰻",
-                "具鱗片以鰓呼吸"
-              ],
-              [
-                "丙",
-                "海兔",
-                "身體柔軟不分節"
-              ],
-              [
-                "丁",
-                "海牛",
-                "母體可分泌乳汁"
-              ]
-            ]
-          },
+          "table": null,
           "clues": [
             {
               "id": "c1",
