@@ -1542,25 +1542,25 @@
           "options": [
             {
               "id": "A",
-              "text": "(A) 如圖",
+              "text": "圖A",
               "isCorrect": false,
               "feedback": "箭頭把由太陽取能的乙放在最後。"
             },
             {
               "id": "B",
-              "text": "(B) 如圖",
+              "text": "圖B",
               "isCorrect": true,
               "feedback": "乙為植物、丙為食葉昆蟲、甲吃昆蟲，箭頭順序正確。"
             },
             {
               "id": "C",
-              "text": "(C) 如圖",
+              "text": "圖C",
               "isCorrect": false,
               "feedback": "甲雖吃昆蟲，但丙吃的是植物嫩葉，不能漏掉乙至丙。"
             },
             {
               "id": "D",
-              "text": "(D) 如圖",
+              "text": "圖D",
               "isCorrect": false,
               "feedback": "多出丙供能給乙的箭頭，不符合乙主要取能於太陽。"
             }
@@ -3419,25 +3419,25 @@
           "options": [
             {
               "id": "A",
-              "text": "(A) 如圖",
+              "text": "圖A",
               "isCorrect": false,
               "feedback": "藻類大量分解的缺氧通常不利魚群增加。"
             },
             {
               "id": "B",
-              "text": "(B) 如圖",
+              "text": "圖B",
               "isCorrect": false,
               "feedback": "好氧分解會消耗溶氧，不符合容器內氧氣上升。"
             },
             {
               "id": "C",
-              "text": "(C) 如圖",
+              "text": "圖C",
               "isCorrect": false,
               "feedback": "縱軸是含氮量，本題主要推論是分解耗氧及動物變少。"
             },
             {
               "id": "D",
-              "text": "(D) 如圖",
+              "text": "圖D",
               "isCorrect": true,
               "feedback": "缺氧使水中蝦類難以存活，蝦群可能下降。"
             }
